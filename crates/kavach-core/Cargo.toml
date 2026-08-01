@@ -1,0 +1,23 @@
+[package]
+name = "kavach-core"
+description = "Core vault format, crypto, and storage for Kavach"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+argon2 = "0.5.3"
+base64 = "0.23.0"
+chacha20poly1305 = "0.10.1"
+getrandom = "0.3.4"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+thiserror = "2.0.19"
+time = { version = "0.3.44", features = ["formatting", "parsing", "serde", "macros"] }
+ulid = "3.0.0"
+zeroize = { version = "1.8.2", features = ["derive", "alloc"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

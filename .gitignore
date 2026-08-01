@@ -1,0 +1,8 @@
+/target
+**/node_modules
+**/dist
+apps/kavach-desktop/src-tauri/gen
+
+# Never commit a real vault from this repo's own test runs
+.kavach/
+.env

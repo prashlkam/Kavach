@@ -1,0 +1,20 @@
+[package]
+name = "kavach-desktop"
+description = "Kavach desktop vault manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+kavach-core = { path = "../../../crates/kavach-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zeroize = "1"
+dirs = "6"

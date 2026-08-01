@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["crates/kavach-core", "crates/kavach-cli", "apps/kavach-desktop/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/prashanthkamath/kavach"
+rust-version = "1.82"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# Argon2id is intentionally expensive; an unoptimized build makes it ~50x worse
+# and turns every test that unlocks a vault into a multi-second wait. Optimize
+# just the crypto crates so debug builds stay debuggable but usable.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+[profile.dev.package.chacha20]
+opt-level = 3
+[profile.dev.package.chacha20poly1305]
+opt-level = 3
+[profile.dev.package.poly1305]
+opt-level = 3

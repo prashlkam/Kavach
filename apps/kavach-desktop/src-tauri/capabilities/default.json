@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal surface. The frontend gets Tauri's core window/event APIs plus a native file picker, and nothing else — no filesystem plugin, no shell plugin, no HTTP plugin. `dialog:allow-open` only opens a picker; it grants no read access, so the chosen path still has to go through one of our own commands. Clipboard permissions are deliberately absent: copying a secret happens on the Rust side so the value never enters the webview.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open"]
+}
